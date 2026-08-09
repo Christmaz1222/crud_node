@@ -1,13 +1,12 @@
 const express = require('express');
 const sequelize = require('./config/db');
-const userRouter = require ('./routes/userRoutes');
+const userRoutes = require ('./routes/userRoutes');
 require('dotenv').config();
 
 const app = express();
 app.use(express.json());
 
-app.use('/api', userRouter);
-
+app.use('/api', userRoutes)
 const PORT = process.env.PORT || 3000;
 
 sequelize.sync({ force: false })

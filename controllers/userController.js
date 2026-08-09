@@ -10,7 +10,7 @@ exports.getAll = async (req, res) => {
     }
 };
 
-exposts.getById = async (req, res) => {
+exports.getById = async (req, res) => {
     try {
         const user = await User.findByPk(req.params.id);
         user ? res.json(user): res.status(404).json({ error: 'No encontrado'});
